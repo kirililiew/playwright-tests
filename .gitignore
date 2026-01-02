@@ -1,0 +1,17 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# Environment files
+.env.*
+!.env.example
+node_modules
+.env
+.auth
+playwright-report
+test-results
+
