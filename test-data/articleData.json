@@ -1,0 +1,14 @@
+{
+  "create": {
+    "title": "Test for creation of an Article using API POST method",
+    "description": "This is a test Description for Creation of an Article",
+    "body": "This is an Article body for Creation of Article",
+    "tagList": ["CREATE", "api", "playwright"]
+  },
+  "update": {
+    "title": "Test for update of an Article using API POST method",
+    "description": "This is a test Description for Update of an Article",
+    "body": "This is an Article body for Update of Article",
+    "tagList": ["UPDATE", "api", "playwright"]
+  }
+}

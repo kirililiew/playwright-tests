@@ -19,7 +19,7 @@ export type ApiRequestParams = {
   url: string;
   baseUrl?: string;
   body?: Record<string, unknown> | null;
-  headers?: string;
+  headers?: Record<string, string>;
 };
 
 /**

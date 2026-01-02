@@ -14,7 +14,7 @@ test.describe("User API - Registration, Get, Update", () => {
       const randomEmail = faker.internet.email();
       const randomPassword = faker.internet.password({ length: 8 });
 
-      const { status, body } = await apiRequest<User>({
+      const register = await apiRequest<User>({
         method: "POST",
         url: "/api/users",
         baseUrl: process.env.API_URL,
@@ -26,28 +26,27 @@ test.describe("User API - Registration, Get, Update", () => {
           },
         },
       });
-      expect(status).toBe(201);
+      expect(register.status).toBe(201);
 
-      expect(UserSchema.parse(body)).toBeTruthy();
-      expect(body.user.email).toBe(randomEmail);
-      expect(body.user.token).toBeTruthy();
-    }
-  );
+      const registerParsed = UserSchema.parse(register.body);
+      const token = registerParsed.user.token;
 
-  test(
-    "Get current user profile successfully",
-    { tag: "@API" },
-    async ({ apiRequest }) => {
-      const { status, body } = await apiRequest<User>({
+      expect(token).toBeTruthy();
+
+      const me = await apiRequest<User>({
         method: "GET",
         url: "api/user",
         baseUrl: process.env.API_URL,
-        headers: process.env.ACCESS_TOKEN,
+        headers: {
+          Authorization: `Token ${token}`,
+        },
       });
-      expect(status).toBe(200);
-      const parsed = UserSchema.parse(body);
-      expect(parsed.user.username).toBe(process.env.USER_NAME);
-      expect(parsed.user.email).toBe(process.env.EMAIL);
+
+      expect(me.status).toBe(200);
+      const meParsed = UserSchema.parse(me.body);
+
+      expect(meParsed.user.username).toBe(randomUsername);
+      expect(meParsed.user.email).toBe(randomEmail);
     }
   );
 });
